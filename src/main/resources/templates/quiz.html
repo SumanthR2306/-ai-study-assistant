@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quiz')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Recall practice</span>
+            <h1>Quiz Generation</h1>
+        </div>
+    </header>
+    <form th:action="@{/quiz/generate}" method="post" class="inline-form">
+        <input type="text" name="subject" th:value="${subject}" placeholder="Subject, optional">
+        <button type="submit">Generate Quiz</button>
+    </form>
+    <section class="question-list">
+        <article class="question-card" th:each="question : ${questions}">
+            <span class="tag" th:text="${question.subject}">Subject</span>
+            <h2 th:text="${question.question}">Question</h2>
+            <details>
+                <summary>Show answer</summary>
+                <p th:text="${question.answer}">Answer</p>
+            </details>
+        </article>
+        <p class="empty-state" th:if="${#lists.isEmpty(questions)}">Generate your first quiz from saved notes.</p>
+    </section>
+</main>
+</body>
+</html>

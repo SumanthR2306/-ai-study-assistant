@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | AI Study Assistant</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+    <section class="auth-panel wide">
+        <h1>Create Account</h1>
+        <p>Build your study workspace in a few details.</p>
+        <form th:action="@{/register}" th:object="${student}" method="post" class="form-stack">
+            <div class="alert error" th:if="${error}" th:text="${error}"></div>
+            <label>Name
+                <input type="text" th:field="*{name}" required>
+            </label>
+            <label>Email
+                <input type="email" th:field="*{email}" required>
+            </label>
+            <label>Password
+                <input type="password" th:field="*{password}" required>
+            </label>
+            <label>Major
+                <input type="text" th:field="*{major}" placeholder="Computer Science">
+            </label>
+            <label>Study Goal
+                <textarea th:field="*{studyGoal}" rows="3" placeholder="Prepare for semester exams"></textarea>
+            </label>
+            <button type="submit">Register</button>
+        </form>
+        <p class="switch-link">Already registered? <a th:href="@{/login}">Login</a></p>
+    </section>
+</main>
+</body>
+</html>

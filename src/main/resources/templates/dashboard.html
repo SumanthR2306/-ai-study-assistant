@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Welcome back</span>
+            <h1 th:text="${student.name}">Student</h1>
+        </div>
+        <a class="button ghost" th:href="@{/notes}">Add Notes</a>
+    </header>
+
+    <section class="stats-grid">
+        <article class="stat-card"><span>Notes</span><strong th:text="${notesCount}">0</strong></article>
+        <article class="stat-card"><span>Quizzes</span><strong th:text="${quizCount}">0</strong></article>
+        <article class="stat-card"><span>Progress Logs</span><strong th:text="${progressCount}">0</strong></article>
+        <article class="stat-card"><span>Study Hours</span><strong th:text="${#numbers.formatDecimal(totalHours, 1, 1)}">0.0</strong></article>
+        <article class="stat-card"><span>Average Score</span><strong th:text="${#numbers.formatDecimal(averageScore, 1, 1)} + '%'">0%</strong></article>
+    </section>
+
+    <section class="content-section">
+        <div class="section-title">
+            <h2>AI Study Suggestions</h2>
+            <a th:href="@{/quiz}">Generate quiz</a>
+        </div>
+        <div class="suggestion-list">
+            <article class="suggestion" th:each="suggestion : ${suggestions}" th:text="${suggestion}"></article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AI Study Assistant</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+    <section class="auth-panel">
+        <h1>AI Study Assistant</h1>
+        <p>Sign in to organize notes, generate quizzes, and track study progress.</p>
+        <form th:action="@{/login}" method="post" class="form-stack">
+            <div class="alert success" th:if="${param.registered}">Registration complete. Please log in.</div>
+            <div class="alert success" th:if="${param.logout}">You have been logged out.</div>
+            <div class="alert error" th:if="${error}" th:text="${error}"></div>
+            <label>Email
+                <input type="email" name="email" required autofocus>
+            </label>
+            <label>Password
+                <input type="password" name="password" required>
+            </label>
+            <button type="submit">Login</button>
+        </form>
+        <p class="switch-link">New student? <a th:href="@{/register}">Create an account</a></p>
+    </section>
+</main>
+</body>
+</html>

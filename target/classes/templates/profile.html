@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Profile')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container narrow">
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Profile management</span>
+            <h1>Profile</h1>
+        </div>
+    </header>
+    <section class="side-panel full">
+        <div class="alert success" th:if="${param.saved}">Profile updated.</div>
+        <form th:action="@{/profile}" th:object="${student}" method="post" class="form-stack">
+            <input type="hidden" th:field="*{id}">
+            <label>Name
+                <input type="text" th:field="*{name}" required>
+            </label>
+            <label>Email
+                <input type="email" th:field="*{email}" readonly>
+            </label>
+            <label>Major
+                <input type="text" th:field="*{major}">
+            </label>
+            <label>Study Goal
+                <textarea th:field="*{studyGoal}" rows="4"></textarea>
+            </label>
+            <label>New Password
+                <input type="password" th:field="*{password}" placeholder="Leave blank to keep current password">
+            </label>
+            <button type="submit">Save Profile</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

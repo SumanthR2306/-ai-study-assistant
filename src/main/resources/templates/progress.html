@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Progress')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container two-column">
+    <section>
+        <header class="page-header compact">
+            <div>
+                <span class="eyebrow">Progress tracking</span>
+                <h1>Study Progress</h1>
+            </div>
+        </header>
+        <div class="stats-grid small">
+            <article class="stat-card"><span>Total Hours</span><strong th:text="${#numbers.formatDecimal(totalHours, 1, 1)}">0</strong></article>
+            <article class="stat-card"><span>Average Score</span><strong th:text="${#numbers.formatDecimal(averageScore, 1, 1)} + '%'">0%</strong></article>
+        </div>
+        <table class="data-table">
+            <thead>
+            <tr><th>Date</th><th>Subject</th><th>Hours</th><th>Quiz Score</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${records}">
+                <td th:text="${item.studyDate}">2026-01-01</td>
+                <td th:text="${item.subject}">Subject</td>
+                <td th:text="${item.hoursStudied}">1.5</td>
+                <td th:text="${item.quizScore} + '%'">80%</td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="empty-state" th:if="${#lists.isEmpty(records)}">No progress logged yet.</p>
+    </section>
+    <aside class="side-panel">
+        <h2>Add Progress</h2>
+        <form th:action="@{/progress}" th:object="${record}" method="post" class="form-stack">
+            <label>Subject
+                <input type="text" th:field="*{subject}" required>
+            </label>
+            <label>Study Date
+                <input type="date" th:field="*{studyDate}">
+            </label>
+            <label>Hours Studied
+                <input type="number" step="0.25" min="0" max="24" th:field="*{hoursStudied}">
+            </label>
+            <label>Quiz Score
+                <input type="number" min="0" max="100" th:field="*{quizScore}">
+            </label>
+            <button type="submit">Save Progress</button>
+        </form>
+    </aside>
+</main>
+</body>
+</html>

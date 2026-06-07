@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Notes')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container two-column">
+    <section>
+        <header class="page-header compact">
+            <div>
+                <span class="eyebrow">Subject-wise notes</span>
+                <h1>Notes</h1>
+            </div>
+        </header>
+        <form th:action="@{/notes}" method="get" class="inline-form">
+            <input type="search" name="subject" th:value="${subject}" placeholder="Filter by subject">
+            <button type="submit">Filter</button>
+        </form>
+        <div class="note-list">
+            <article class="note-card" th:each="item : ${notes}">
+                <div>
+                    <span class="tag" th:text="${item.subject}">Subject</span>
+                    <h2 th:text="${item.title}">Title</h2>
+                    <p th:text="${item.content}">Content</p>
+                </div>
+                <form th:action="@{/notes/{id}/delete(id=${item.id})}" method="post">
+                    <button class="danger" type="submit">Delete</button>
+                </form>
+            </article>
+            <p class="empty-state" th:if="${#lists.isEmpty(notes)}">No notes yet. Add one to start building quizzes.</p>
+        </div>
+    </section>
+    <aside class="side-panel">
+        <h2>Add Note</h2>
+        <form th:action="@{/notes}" th:object="${note}" method="post" class="form-stack">
+            <label>Title
+                <input type="text" th:field="*{title}" required>
+            </label>
+            <label>Subject
+                <input type="text" th:field="*{subject}" required>
+            </label>
+            <label>Content
+                <textarea th:field="*{content}" rows="8" required></textarea>
+            </label>
+            <button type="submit">Save Note</button>
+        </form>
+    </aside>
+</main>
+</body>
+</html>
